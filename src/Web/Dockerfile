@@ -1,16 +1,16 @@
-# RUN ALL CONTAINERS FROM ROOT (folder with .sln file):
+# RUN ALL CONTAINERS FROM ROOT (folder with .slnx file):
 # docker-compose build
 # docker-compose up
 #
-# RUN JUST THIS CONTAINER FROM ROOT (folder with .sln file):
+# RUN JUST THIS CONTAINER FROM ROOT (folder with .slnx file):
 # docker build --pull -t web -f src/Web/Dockerfile .
 #
 # RUN COMMAND
-#  docker run --name eshopweb --rm -it -p 5106:5106 web
+#  docker run --name eshopweb --rm -it -p 5106:8080 web
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 
-COPY *.sln .
+COPY *.slnx .
 COPY . .
 WORKDIR /app/src/Web
 RUN dotnet restore

@@ -116,6 +116,8 @@ You can also run the sample directly locally (See below).
 ## Running the sample locally
 Most of the site's functionality works with just the web application running. However, the site's Admin page relies on Blazor WebAssembly running in the browser, and it must communicate with the server using the site's PublicApi web application. You'll need to also run this project. You can configure Visual Studio to start multiple projects, or just go to the PublicApi folder in a terminal window and run `dotnet run` from there. After that from the Web folder you should run `dotnet run --launch-profile https`. Now you should be able to browse to `https://localhost:5001/`. The admin part in Blazor is accessible to `https://localhost:5001/admin`
 
+The home page displays the region from the `AZURE_LOCATION` environment variable. Set it in the Web process or container environment (for example, `eastus2`); if it is not set, the page displays `Not configured`.
+
 Note that if you use this approach, you'll need to stop the application manually in order to build the solution (otherwise you'll get file locking errors).
 
 After cloning or downloading the sample you must setup your database.
@@ -189,7 +191,15 @@ If you want to help maintain [the documentation](https://nimblepros.github.io/eS
 
 ## Running the sample using Docker
 
-You can run the Web sample by running these commands from the root folder (where the .sln file is located):
+Create a local `.env` file from the example and set a strong, unique SQL Server SA password there. The `.env` file is ignored by Git and Docker build contexts; never commit it.
+
+```bash
+cp .env.example .env
+```
+
+Set `SQLSERVER_SA_PASSWORD` in `.env` before starting the containers. If the password contains special characters such as `$`, use single quotes around its value.
+
+You can run the Web sample by running these commands from the root folder (where the `.slnx` file is located):
 
 ```
 docker-compose build
@@ -198,7 +208,7 @@ docker-compose up
 
 You should be able to make requests to localhost:5106 for the Web project, and localhost:5200 for the Public API project once these commands complete. If you have any problems, especially with login, try from a new guest or incognito browser instance.
 
-You can also run the applications by using the instructions located in their `Dockerfile` file in the root of each project. Again, run these commands from the root of the solution (where the .sln file is located).
+You can also run the applications by using the instructions located in their `Dockerfile` file in the root of each project. Again, run these commands from the root of the solution (where the `.slnx` file is located).
 
 ## Getting the GitHub Single Sign-On Working
 

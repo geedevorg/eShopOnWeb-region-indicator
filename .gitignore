@@ -260,3 +260,8 @@ pub/
 .devcontainer
 
 .azure
+
+# Local Docker Compose variables and secrets
+.env
+.env.*
+!.env.example
